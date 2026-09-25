@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import { Header } from "@/components/Header";
@@ -26,7 +26,7 @@ import {
   deleteCutoutFromHistory,
   clearCutoutHistory,
 } from "@/lib/historyStorage";
-import { removeBackgroundClient } from "@/lib/engine";
+import { removeBackgroundClient, preloadEngine } from "@/lib/engine";
 import { compositeAndExport, triggerDownload } from "@/lib/canvas";
 import { AlertCircle, Check, ArrowRight, Sparkles } from "lucide-react";
 
@@ -41,6 +41,7 @@ export default function HomePage() {
   const [blurAmount, setBlurAmount] = useState<number>(0);
   const [hasShadow, setHasShadow] = useState<boolean>(false);
   const [progress, setProgress] = useState(0);
+  const [processingLabel, setProcessingLabel] = useState<string>("Removing background...");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [imageAspectRatio, setImageAspectRatio] = useState<number | null>(null);
@@ -75,6 +76,16 @@ export default function HomePage() {
     getCutoutHistory().then((items) => {
       setHistoryItems(items);
     });
+
+    // Silently preload AI model & WASM engine during idle time so first image inference has 0s download wait
+    if (typeof window !== "undefined") {
+      const schedulePreload =
+        (window as any).requestIdleCallback ||
+        ((cb: () => void) => setTimeout(cb, 1500));
+      schedulePreload(() => {
+        preloadEngine().catch(() => {});
+      });
+    }
 
     // Record visit (once per session to avoid false reload spikes) and fetch global totals
     const hasVisitedThisSession =
@@ -121,6 +132,7 @@ export default function HomePage() {
         }
       };
 
+      setProcessingLabel("Initializing AI model...");
       setAppState("PROCESSING");
       setProgress(15);
       setErrorMessage(null);
@@ -138,8 +150,9 @@ export default function HomePage() {
       }, 180);
 
       // Execute background removal
-      const resultBlob = await removeBackgroundClient(file, (pct) => {
+      const resultBlob = await removeBackgroundClient(file, (pct, label) => {
         setProgress((prev) => Math.max(prev, pct));
+        if (label) setProcessingLabel(label);
       });
 
       if (progressTimer) clearInterval(progressTimer);
@@ -432,7 +445,7 @@ export default function HomePage() {
 
               <div className="space-y-1.5 text-center">
                 <p className="text-xs text-muted-foreground font-medium">
-                  Removing background... <span className="font-mono text-foreground font-semibold">{progress}%</span>
+                  {processingLabel} <span className="font-mono text-foreground font-semibold">{progress}%</span>
                 </p>
                 <div className="w-48 h-1.5 bg-muted rounded-full overflow-hidden mx-auto">
                   <div

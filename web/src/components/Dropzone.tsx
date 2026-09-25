@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Upload, Image as ImageIcon } from "lucide-react";
+import { preloadEngine } from "@/lib/engine";
 
 interface DropzoneProps {
   onImageSelected: (file: File | Blob) => void;
@@ -102,6 +103,8 @@ export function Dropzone({ onImageSelected, disabled = false }: DropzoneProps) {
     <div className="w-full max-w-lg mx-auto">
       {/* remove.bg style Card */}
       <div
+        onMouseEnter={() => preloadEngine()}
+        onDragEnter={() => preloadEngine()}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
