@@ -15,6 +15,8 @@ import { EfficiencySection } from "@/components/EfficiencySection";
 import { CreativeStylesSection } from "@/components/CreativeStylesSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { SecondaryUploadSection } from "@/components/SecondaryUploadSection";
+import { EcosystemSection } from "@/components/EcosystemSection";
+import { FloatingEcosystemWidget } from "@/components/FloatingEcosystemWidget";
 import { BlogSection } from "@/components/BlogSection";
 import { Footer } from "@/components/Footer";
 import { RecentHistoryTray } from "@/components/RecentHistoryTray";
@@ -547,10 +549,13 @@ export default function HomePage() {
           {/* Section 6: They Love Us. You Will Too. (Testimonials & 4.9/5 Rating) */}
           <TestimonialsSection />
 
-          {/* Section 7: Secondary Centered Upload CTA (Bottom Re-Upload) */}
+          {/* Section 7: Recommended Ecosystem & Sister Products */}
+          <EcosystemSection />
+
+          {/* Section 8: Secondary Centered Upload CTA (Bottom Re-Upload) */}
           <SecondaryUploadSection onImageSelected={handleImageSelected} />
 
-          {/* Section 8: Blog & Newsletter Updates */}
+          {/* Section 9: Blog & Newsletter Updates */}
           <BlogSection />
         </>
       )}
@@ -558,7 +563,10 @@ export default function HomePage() {
       {/* 3. Global Platform Live Activity Bar */}
       <GlobalStatsBar stats={globalStats} />
 
-      {/* 4. Footer */}
+      {/* 4. Persistent Floating Ecosystem Switcher Widget */}
+      <FloatingEcosystemWidget />
+
+      {/* 5. Footer */}
       <Footer />
     </div>
   );

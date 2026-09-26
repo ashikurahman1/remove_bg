@@ -48,6 +48,15 @@ export function Header({ onUploadClick }: HeaderProps) {
             Features
           </a>
           <a
+            href="#ecosystem"
+            className="hover:text-foreground transition-colors flex items-center gap-1.5"
+          >
+            <span>More Tools</span>
+            <span className="text-[10px] font-semibold text-blue-600 bg-blue-500/10 px-1.5 py-0.2 rounded">
+              New
+            </span>
+          </a>
+          <a
             href="#solutions"
             className="hover:text-foreground transition-colors"
           >

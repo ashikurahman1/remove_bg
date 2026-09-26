@@ -1,14 +1,14 @@
 "use client";
 
 import React from "react";
-import { Star } from "lucide-react";
+import { Star, ExternalLink } from "lucide-react";
 
 export function Footer() {
   return (
     <footer className="w-full border-t border-border bg-surface text-muted-foreground transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-12">
         {/* Top: Trust & Ratings Banner */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-12 border-b border-border text-center sm:text-left">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-10 border-b border-border text-center sm:text-left">
           <div className="space-y-1">
             <h4 className="text-sm font-semibold text-foreground">
               Loved by photographers, e-commerce sellers, and creators
@@ -30,6 +30,98 @@ export function Footer() {
             <span className="text-[11px] text-muted-foreground">
               (50k+ Reviews)
             </span>
+          </div>
+        </div>
+
+        {/* Ecosystem Sister Products Banner */}
+        <div className="py-10 border-b border-border space-y-4">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-foreground">
+              Our Sister Products & Free Tools
+            </span>
+            <span className="text-xs text-muted-foreground hidden sm:inline">
+              Built with precision & speed
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <a
+              href="https://www.streamdrop.top/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-zinc-400/60 bg-background/50 hover:bg-muted/40 transition-colors group"
+            >
+              <div className="w-10 h-10 rounded-md border border-border bg-surface p-1 shrink-0 flex items-center justify-center">
+                <img
+                  src="/ecosystem/streamdrop.png"
+                  alt="StreamDrop"
+                  className="w-full h-full object-contain rounded"
+                />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-semibold text-foreground group-hover:text-blue-600 transition-colors truncate">
+                    StreamDrop
+                  </span>
+                  <ExternalLink className="w-3 h-3 text-muted-foreground group-hover:text-blue-600 shrink-0" />
+                </div>
+                <p className="text-[11px] text-muted-foreground truncate">
+                  Fast video downloader for FB & YT
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="https://nongorplay.live/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-zinc-400/60 bg-background/50 hover:bg-muted/40 transition-colors group"
+            >
+              <div className="w-10 h-10 rounded-md border border-border bg-surface p-1 shrink-0 flex items-center justify-center">
+                <img
+                  src="/ecosystem/nongorplay.png"
+                  alt="NongorPlay"
+                  className="w-full h-full object-contain rounded"
+                />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-semibold text-foreground group-hover:text-blue-600 transition-colors truncate">
+                    NongorPlay
+                  </span>
+                  <ExternalLink className="w-3 h-3 text-muted-foreground group-hover:text-blue-600 shrink-0" />
+                </div>
+                <p className="text-[11px] text-muted-foreground truncate">
+                  10K+ movies & live TV streams
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="https://usebrando.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 p-3 rounded-lg border border-border hover:border-zinc-400/60 bg-background/50 hover:bg-muted/40 transition-colors group"
+            >
+              <div className="w-10 h-10 rounded-md border border-border bg-surface p-1 shrink-0 flex items-center justify-center">
+                <img
+                  src="/ecosystem/brando.png"
+                  alt="Brando"
+                  className="w-full h-full object-contain rounded"
+                />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-semibold text-foreground group-hover:text-blue-600 transition-colors truncate">
+                    Brando
+                  </span>
+                  <ExternalLink className="w-3 h-3 text-muted-foreground group-hover:text-blue-600 shrink-0" />
+                </div>
+                <p className="text-[11px] text-muted-foreground truncate">
+                  Instant free e-commerce store
+                </p>
+              </div>
+            </a>
           </div>
         </div>
 
